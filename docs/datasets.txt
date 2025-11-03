@@ -1,0 +1,6 @@
+| Dataset        | Description                                 | Source                                           |
+| -------------- | ------------------------------------------- | ------------------------------------------------ |
+| **TruthfulQA** | Benchmarks LLM truthfulness                 | Hugging Face Hub                                 |
+| **FEVER**      | Fact verification dataset (Wikipedia-based) | [FEVER Dataset](https://fever.ai/resources.html) |
+| **WikiFact**   | Simple claim–evidence pairs from Wikipedia  | Hugging Face Hub                                 |
+| **SQuAD v2**   | QA dataset, can be adapted for verification | Hugging Face Hub                                 |

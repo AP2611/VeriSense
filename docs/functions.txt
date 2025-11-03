@@ -1,0 +1,139 @@
+2. Detailed Stack by Function
+🔹 A. LLM Backend (Generation)
+
+Free, open models for text generation:
+
+Mistral-7B-Instruct — light, high-quality, permissive license.
+👉 mistralai/Mistral-7B-Instruct-v0.2
+
+LLaMA 3 8B Instruct (Meta) — better reasoning quality.
+👉 meta-llama/Meta-Llama-3-8B-Instruct
+
+Falcon-7B-Instruct — good fallback if GPU memory limited.
+👉 tiiuae/falcon-7b-instruct
+
+Framework:
+
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+
+Hardware Tip:
+Use 4-bit quantization (via bitsandbytes) to run locally on 8–12GB VRAM GPUs.
+
+🔹 B. Claim Extraction Module
+
+Extracts atomic factual statements.
+
+Library: spaCy
+
+Model: en_core_web_md
+
+Logic:
+
+Split sentences by conjunctions and punctuation.
+
+Keep factual declarative sentences only.
+
+Example:
+
+import spacy
+nlp = spacy.load("en_core_web_md")
+doc = nlp(text)
+claims = [sent.text for sent in doc.sents if "is" in sent.text or "was" in sent.text]
+
+🔹 C. Evidence Retrieval
+
+Get candidate evidence for each claim.
+
+Option 1 (Simplest): Wikipedia API
+
+Free, no keys needed.
+
+Use wikipedia Python package:
+
+import wikipedia
+wikipedia.search("Albert Einstein")
+wikipedia.summary("Albert Einstein")
+
+Option 2 (Offline Vector DB)
+
+Build your own document corpus (e.g., Wikipedia dump, domain PDFs, or your own text data).
+
+Use FAISS or ChromaDB for similarity search:
+
+from sentence_transformers import SentenceTransformer
+import faiss
+
+
+Store embeddings for fast retrieval.
+
+🔹 D. Verification Engine
+
+Core fact-checking component.
+
+Approach 1: NLI-based Verification
+
+Pretrained models:
+
+facebook/bart-large-mnli
+
+microsoft/deberta-v3-large-mnli
+
+roberta-large-mnli
+
+Output classes: entailment, contradiction, neutral
+→ Map to Supported / Refuted / Unverified
+
+Example:
+
+from transformers import pipeline
+nli = pipeline("text-classification", model="facebook/bart-large-mnli")
+nli({"text": claim, "text_pair": evidence})
+
+Approach 2: Embedding Similarity Check
+
+Use SBERT (sentence-transformers)
+
+Compute cosine similarity between claim and evidence embeddings
+
+Threshold → flag as “likely true” if similarity > 0.75
+
+🔹 E. Scoring & Output Layer
+
+Aggregate claim-level verification results.
+
+Weighted scoring:
+
+TruthScore = \frac{\text{# Supported Claims}}{\text{Total Claims}}
+
+Visual indicators:
+
+✅ Supported
+
+⚠️ Unverified
+
+❌ Refuted
+
+🔹 F. Frontend / UI
+
+Choose one:
+
+Option 1: Streamlit
+
+Simple and professional:
+
+pip install streamlit
+
+
+Run: streamlit run app.py
+
+Add sliders, input box, and colored text output.
+
+Option 2: Gradio
+
+Very lightweight:
+
+pip install gradio
+
+
+You can host it on Hugging Face Spaces (Free) with just your repo.

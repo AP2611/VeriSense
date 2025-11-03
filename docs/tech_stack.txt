@@ -1,0 +1,11 @@
+| Category             | Tool / Framework                       |
+| -------------------- | -------------------------------------- |
+| **LLM (Generation)** | Mistral / LLaMA 3 / Falcon             |
+| **Claim Extraction** | spaCy / NLTK                           |
+| **Retrieval**        | Wikipedia API / FAISS                  |
+| **Verification**     | BART-Large-MNLI / DeBERTa-MNLI / SBERT |
+| **Embeddings**       | Sentence Transformers                  |
+| **Frontend**         | Streamlit / Gradio                     |
+| **Backend**          | FastAPI                                |
+| **Deployment**       | Hugging Face Spaces                    |
+| **Dataset**          | TruthfulQA / FEVER                     |

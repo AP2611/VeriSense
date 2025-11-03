@@ -1,0 +1,12 @@
+| Layer                       | Purpose                                               | Free Tools / Libraries                                                                           |
+| --------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Language Model (LLM)**    | Generates the text to verify                          | **Mistral-7B**, **LLaMA-3-8B-Instruct**, or **Falcon-7B-Instruct** via Hugging Face Transformers |
+| **Claim Extraction**        | Breaks text into factual statements                   | **spaCy**, **NLTK**, or **TextBlob**                                                             |
+| **Evidence Retrieval**      | Finds supporting info for each claim                  | **Wikipedia API** (free), or **Local Vector DB** built from open data using **FAISS**            |
+| **Fact Verification / NLI** | Checks if retrieved facts support or refute the claim | **facebook/bart-large-mnli**, **microsoft/deberta-v3-large-mnli**, or **roberta-large-mnli**     |
+| **Semantic Similarity**     | Embedding-based similarity check                      | **Sentence Transformers (SBERT)** – `all-MiniLM-L6-v2` or `paraphrase-MiniLM-L12-v2`             |
+| **Storage / Indexing**      | Store embeddings for retrieval                        | **FAISS** (Facebook AI Similarity Search) or **ChromaDB**                                        |
+| **Interface**               | Simple, interactive UI                                | **Streamlit** or **Gradio**                                                                      |
+| **Backend API**             | Logic and pipeline                                    | **FastAPI**                                                                                      |
+| **Data**                    | Evaluation datasets                                   | **TruthfulQA**, **FEVER**, or Wikipedia dumps (free and public)                                  |
+| **Deployment**              | Free hosting / demo                                   | **Hugging Face Spaces**, **Render (free tier)**, or **Streamlit Cloud**                          |
